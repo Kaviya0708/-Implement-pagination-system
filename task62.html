@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pagination Demo</title>
+</head>
+<body>
+
+<h2>User List</h2>
+
+<button onclick="prevPage()">
+Previous
+</button>
+
+<button onclick="nextPage()">
+Next
+</button>
+
+<p id="pageInfo"></p>
+
+<ul id="userList"></ul>
+
+<script>
+
+let currentPage = 1;
+const limit = 10;
+
+async function loadUsers() {
+
+    const response =
+    await fetch(
+    `http://localhost:3000/users?page=${currentPage}&limit=${limit}`
+    );
+
+    const result =
+    await response.json();
+
+    document.getElementById(
+    "pageInfo"
+    ).innerText =
+    `Page ${result.page} of ${result.totalPages}`;
+
+    const userList =
+    document.getElementById(
+    "userList"
+    );
+
+    userList.innerHTML = "";
+
+    result.data.forEach(user => {
+
+        const li =
+        document.createElement("li");
+
+        li.innerText =
+        user.name;
+
+        userList.appendChild(li);
+    });
+}
+
+function nextPage() {
+    currentPage++;
+    loadUsers();
+}
+
+function prevPage() {
+
+    if(currentPage > 1){
+        currentPage--;
+        loadUsers();
+    }
+}
+
+loadUsers();
+
+</script>
+
+</body>
+</html>
